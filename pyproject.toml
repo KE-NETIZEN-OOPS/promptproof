@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptproof"
+version = "0.1.0"
+description = "An offline-testable LLM regression-testing CLI: YAML specs, assertions, CI exit codes, HTML reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abed Kamau" }]
+keywords = ["llm", "testing", "regression", "prompt", "ci", "evaluation", "anthropic"]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+]
+# Optional real provider — NOT required for tests or CI.
+anthropic = ["anthropic>=0.40"]
+
+[project.scripts]
+promptproof = "promptproof.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["promptproof*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+# 'pass_if_contains' is a verdict token, not a credential — silence the password heuristics.
+ignore = ["S105", "S106"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # asserts are expected in tests

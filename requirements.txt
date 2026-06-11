@@ -1,0 +1,6 @@
+# Core runtime
+pyyaml>=6.0
+pydantic>=2.6
+
+# Test
+pytest>=8.0

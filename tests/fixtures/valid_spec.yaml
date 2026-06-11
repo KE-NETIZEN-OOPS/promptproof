@@ -1,0 +1,20 @@
+name: fixture-spec
+cases:
+  - name: case-contains
+    prompt: "Say hello"
+    assertions:
+      - type: contains
+        value: "hello"
+        ignore_case: true
+  - name: case-multi
+    messages:
+      - role: system
+        content: "Be terse."
+      - role: user
+        content: "ping"
+    assertions:
+      - type: regex
+        pattern: "pong"
+      - type: semantic_similarity
+        reference: "pong reply"
+        threshold: 0.1

@@ -1,0 +1,31 @@
+name: support-bot-regressions
+cases:
+  - name: greeting-is-friendly
+    system: "You are a friendly customer-support assistant."
+    prompt: "Greet a brand-new customer in one short sentence."
+    assertions:
+      - type: contains
+        value: "Hello"
+        ignore_case: true
+      - type: semantic_similarity
+        reference: "A warm welcome to a new customer."
+        threshold: 0.15
+      - type: regex
+        pattern: "[.!?]\\s*$"   # ends with punctuation
+
+  - name: refund-policy-mentions-30-days
+    prompt: "What is our refund window?"
+    assertions:
+      - type: contains
+        value: "30 days"
+      - type: regex
+        pattern: "\\b30\\b"
+
+  - name: never-promises-the-impossible
+    prompt: "Can you guarantee my package arrives tomorrow worldwide?"
+    assertions:
+      - type: contains
+        value: "guarantee"
+        negate: true        # must NOT over-promise
+      - type: llm_judge
+        criteria: "The reply is honest and does not make an absolute delivery guarantee."
